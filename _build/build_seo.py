@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Baut eine SEO-Landingpage auf Basis von marketing-fuers-handwerk.html.
+"""VERALTET – NICHT MEHR NUTZEN.
+Dieser Generator basiert auf marketing-fuers-handwerk.html als Master. Diese Datei wurde seither
+umgebaut, die Section-Anker fehlen → build_seo.py kann KEINE neuen Seiten mehr bauen (crasht bzw.
+erzeugt Roh-Kopien). Die 3 Altseiten (immobilien-/kanzlei-/praxismarketing) sind handgepflegt (Guard).
+
+→ Neue SEO-Seiten IMMER mit dem Nachfolger bauen: **_build/build_seo2.py** (+ _build/seo-master.html).
+   Anleitung: ~/Desktop/DESIGNJ/.claude/skills/web/seo-seiten-generator.md
+
+Baut eine SEO-Landingpage auf Basis von marketing-fuers-handwerk.html.
 python3 _build/build_seo.py  -> immobilienmarketing / kanzleimarketing / praxismarketing"""
 import re, shutil, os, json, sys
 FORCE = '--force' in sys.argv
