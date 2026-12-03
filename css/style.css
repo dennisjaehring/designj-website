@@ -1038,6 +1038,15 @@ main > section.hero { background: #000; }
 .proj-umfang__list li::before{content:"\203A";position:absolute;left:0;color:var(--fg-dim);font-weight:700}
 @media(max-width:560px){.proj-umfang__list{grid-template-columns:1fr}}
 
+/* Website des Kunden auf der Projektseite (ausgehender Link) */
+.proj-web{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .8rem;max-width:none;margin:1.5rem 0 0;padding-top:1.3rem;border-top:1px solid var(--line);font-size:1rem;line-height:1.5}
+.proj-web__label{color:var(--fg-dim);letter-spacing:.09em;text-transform:uppercase;font-size:.7rem;font-weight:700}
+.proj-web a{color:var(--fg);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px;transition:border-color .2s}
+.proj-web a:hover{border-bottom-color:var(--fg)}
+.proj-web a::after{content:"\2197";margin-left:.3em;font-size:.85em;color:var(--fg-dim)}
+.proj-web__sep{color:var(--fg-dim)}
+@media(max-width:560px){.proj-web{gap:.5rem .8rem}.proj-web__sep{display:none}}
+
 .proj-fazit{max-width:none}
 .proj-fazit h2{font-size:clamp(1.2rem,2.2vw,1.6rem);margin-bottom:.7rem}
 .proj-fazit p{font-size:clamp(1.05rem,1.9vw,1.28rem);line-height:1.6;color:var(--fg-muted);margin:0}

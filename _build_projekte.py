@@ -23,6 +23,53 @@ ORDER = [
     "zimmer-nr-zwei", "nele-und-hannes-ocik", "kurt-landauer-stiftung",
     "salzhaus-altenstadt", "ravenna-wernberg", "voit", "12ender",
 ]
+# ---- Website des Kunden (ausgehender Link auf der Projektseite) ----
+# Jede Adresse wurde am 03.12.2026 aufgerufen und am Seitentitel geprüft, dass sie
+# wirklich zu diesem Kunden gehört. Fehlt ein Projekt hier, gibt es (noch) keine
+# bestätigte Adresse – dann erscheint auf der Seite auch keine Zeile.
+WEB = {
+    "12ender":                  [("@zum12ender", "https://www.instagram.com/zum12ender")],
+    "autoservice-johnson":      [("autoservice-johnson.de", "https://autoservice-johnson.de/")],
+    "blue-devils":              [("bluedevils-weiden.de", "https://bluedevils-weiden.de/")],
+    "bike-station":             [("bike-station.net", "https://www.bike-station.net/")],
+    "caraservice":              [("carawerk.de", "https://www.carawerk.de/")],
+    "djk-irchenrieth":          [("djk-irchenrieth.de", "https://djk-irchenrieth.de/")],
+    "dj-dollar-bill":           [("@realdjdollarbill", "https://www.instagram.com/realdjdollarbill")],
+    "friedmann":                [("friedmann-gmbh.de", "https://friedmann-gmbh.de/")],
+    "hofladen-weiden":          [("hofladen-weiden.de", "https://www.hofladen-weiden.de/")],
+    "hohpe":                    [("hohpe.de", "https://www.hohpe.de/")],
+    "kurt-landauer-stiftung":   [("kurt-landauer-stiftung.de", "https://www.kurt-landauer-stiftung.de/")],
+    "nele-und-hannes-ocik":     [("neleocik.de", "https://www.neleocik.de/"),
+                                 ("hannes-ocik.de", "https://www.hannes-ocik.de/")],
+    "onz":                      [("onz-weiden.de", "https://www.onz-weiden.de/")],
+    "ravenna-wernberg":         [("ravenna-wernberg.de", "https://www.ravenna-wernberg.de/")],
+    "rupprecht-kappl":          [("rk-immobilienmakler.de", "https://rk-immobilienmakler.de/")],
+    "salzhaus-altenstadt":      [("salzhaus-altenstadt.de", "https://salzhaus-altenstadt.de/")],
+    "sei-sport":                [("seisport.de", "https://seisport.de/")],
+    "sezayi-er":                [("sezi-homes.de", "https://sezi-homes.de/")],
+    "sparkasse-oberpfalz-nord": [("spk-nopf.de", "https://www.spk-nopf.de/")],
+    # SpVgg Weiden: Entscheidung von Dennis am 03.12.2026 – Link rein, obwohl das
+    # TLS-Zertifikat des Vereins am 29.11.2026 abgelaufen ist. Solange es abgelaufen ist,
+    # zeigt der Browser beim Klick eine Sicherheitswarnung statt der Vereinsseite.
+    # Nach der Erneuerung passt alles von selbst, hier ist dann nichts mehr zu tun.
+    "spvgg-weiden":             [("spvgg-weiden.de", "https://www.spvgg-weiden.de/")],
+    "spvgg-schirmitz":          [("spvggschirmitz.de", "https://spvggschirmitz.de/")],
+    "voit":                     [("partyservice-voit.de", "https://www.partyservice-voit.de/")],
+    "zimmer-nr-zwei":           [("zimmer-nr-zwei.de", "https://zimmer-nr-zwei.de/")],
+}
+
+def kundenlink(slug):
+    eintraege = WEB.get(slug)
+    if not eintraege:
+        return ""
+    if all("instagram.com" in u for _, u in eintraege):
+        label = "Instagram"
+    else:
+        label = "Websites" if len(eintraege) > 1 else "Website"
+    links = ' <span class="proj-web__sep">·</span> '.join(
+        f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in eintraege)
+    return (f'<p class="proj-web"><span class="proj-web__label">{label}</span>{links}</p>')
+
 def pfile(slug): return f"projekt-{slug}.html"
 def purl(slug):  return f"/projekt-{slug}"
 
@@ -584,6 +631,7 @@ TPL = r"""<!DOCTYPE html>
 @@BLOCKS@@
 @@UMFANG@@
 @@ERGEBNIS@@
+@@KUNDENLINK@@
 @@TESTIMONIAL@@
 <section class="container section">
   <div class="cta-band reveal">
@@ -743,7 +791,9 @@ def build(slug, d):
     if faz:
         # Kombinierter Prosa-Block: Umfang + Ergebnis in einem Text (statt Liste + Satz)
         fh = d.get("fazit_h", "Fazit")
-        umf = f'\n<section class="container section--tight">\n  <div class="proj-fazit reveal">\n    <h2>{fh}</h2>\n    <p>{faz}</p>\n  </div>\n</section>\n'
+        kl = kundenlink(slug)
+        kl = f'\n    {kl}' if kl else ''
+        umf = f'\n<section class="container section--tight">\n  <div class="proj-fazit reveal">\n    <h2>{fh}</h2>\n    <p>{faz}</p>{kl}\n  </div>\n</section>\n'
     else:
         u = d.get("umfang")
         if u:
@@ -752,6 +802,11 @@ def build(slug, d):
         e = d.get("ergebnis")
         if e:
             erg = f'\n<section class="container section--tight">\n  <p class="proj-ergebnis reveal">{e}</p>\n</section>\n'
+    kl_section = ""
+    if not faz and kundenlink(slug):
+        kl_section = ('\n<section class="container section--tight">\n  '
+                      + kundenlink(slug).replace('class="proj-web"', 'class="proj-web reveal"')
+                      + '\n</section>\n')
     i = ORDER.index(slug)
     prev = ORDER[i-1] if i > 0 else None
     nxt = ORDER[i+1] if i < len(ORDER)-1 else None
@@ -771,6 +826,7 @@ def build(slug, d):
         .replace("@@CTA@@", cta)
         .replace("@@UMFANG@@", umf)
         .replace("@@ERGEBNIS@@", erg)
+        .replace("@@KUNDENLINK@@", kl_section)
         .replace("@@TESTIMONIAL@@", tst)
         .replace("@@PREV@@", navlink(prev, "Vorheriges", True))
         .replace("@@NEXT@@", navlink(nxt, "Nächstes", False)))
