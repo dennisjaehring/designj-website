@@ -12,3 +12,26 @@ _social/
 _social-grundgeruest/
 _neu-kanzlei-praxis/
 _briefing/
+
+# --- 11.12.2026: ERGAENZT nach einem Vorfall ---------------------------------
+# Der Deploy an diesem Tag hat 4.993 Dateien hochgeladen, darunter das komplette
+# .git-Verzeichnis. /.git/HEAD und /.git/config waren oeffentlich mit HTTP 200
+# abrufbar — die ganze Versionsgeschichte war damit herunterladbar.
+# Ursache: diese Datei kannte nur einen Teil der internen Ordner, der Rest stand
+# allein in .gitignore. Wrangler liest .gitignore NICHT.
+# Regel: was nicht auf die Live-Seite gehoert, muss HIER stehen.
+.git/
+.claude/
+.wrangler/
+.DS_Store
+**/.DS_Store
+
+# Arbeits- und Quellordner (standen bisher nur in .gitignore)
+_real/
+_neue-fotos/
+_zu-webp/
+_bilder-optimieren/
+_social-bilder/
+_seo/
+kampagnen/
+DESIGNJ_Foto-Briefing.pdf
