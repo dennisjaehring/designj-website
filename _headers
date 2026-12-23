@@ -6,9 +6,26 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=15552000
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; form-action 'self' https://form.taxi; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
 /images/*
   Cache-Control: public, max-age=604800
+
+# --- 21.12.2026: Content-Security-Policy ------------------------------------
+# Die Gaesteliste der Seite: der Browser laedt nur noch von den hier genannten
+# Stellen. Verhindert keinen Einbruch, begrenzt aber, was fremder Code
+# anrichten koennte. Am 21.12.2026 gegen alle 74 Seiten geprueft, daher:
+#   script-src  — js/*.js (eigene) + static.cloudflareinsights.com (Zaehler).
+#                 KEIN 'unsafe-inline': das einzige Skript, das in einer Seite
+#                 stand (Filter auf ratgeber.html), liegt jetzt in js/ratgeber.js.
+#   connect-src — cloudflareinsights.com, dorthin meldet der Zaehler.
+#   style-src   — mit 'unsafe-inline', unvermeidbar: 118 <style>-Bloecke und
+#                 317 style=""-Attribute in den Seiten.
+#   img-src     — data: wegen der SVG-Pfeile in css/style.css.
+#   font-src    — nur 'self', alle Schriften liegen lokal in /fonts/.
+#   form-action — form.taxi, dorthin geht das Kontaktformular.
+# Wer hier eine Quelle ergaenzt, muss danach die Seite im Browser durchklicken
+# und die Konsole auf "Refused to load" pruefen.

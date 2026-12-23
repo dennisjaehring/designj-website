@@ -171,4 +171,25 @@
   vp.addEventListener('touchstart',stop,{passive:true});
   var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(build,200); });
   build(); play();
+
+})();
+
+/* ---------- Fehlende Bilder ausblenden ----------
+   Ersetzt die frueheren onerror="this.style.display='none'"-Attribute an den
+   Kundenbildern (21.12.2026): die Content-Security-Policy in _headers laesst
+   keine Handler mehr zu, die direkt im HTML stehen. Bewusst in einer eigenen
+   Klammer - die Bloecke darueber steigen aus, wenn ihr Bauteil auf der Seite
+   fehlt, und wuerden diesen Teil mitnehmen. Capture ist noetig, weil das
+   error-Ereignis eines Bildes nicht nach oben weitergereicht wird. */
+(function () {
+  'use strict';
+  var verstecke = function (el) { el.style.display = 'none'; };
+  document.addEventListener('error', function (e) {
+    var el = e.target;
+    if (el && el.tagName === 'IMG' && el.hasAttribute('data-hide-on-error')) verstecke(el);
+  }, true);
+  // Bilder, die schon vor dem Laden dieser Datei gescheitert sind:
+  document.querySelectorAll('img[data-hide-on-error]').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) verstecke(img);
+  });
 })();
