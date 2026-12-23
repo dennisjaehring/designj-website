@@ -33,6 +33,11 @@ Diese Website ist **LIVE** unter https://www.designj.de (Static Site, Cloudflare
   `_neue-fotos/`, `_bilder-optimieren/` u. a. Arbeitsordner.
 - Nach dem Push kurz per `curl` gegen die **Clean-URLs** prüfen (200).
 
+## Kunden-Websites
+
+- Allgemeine Regeln für alle Kunden-Websites (u. a. Pflicht-Footer mit DESIGNJ-Credit):
+  **`_briefing/KUNDEN-WEBSITE-REGELN.md`**. Bei jedem neuen Kunden-Web-Projekt in dessen CLAUDE.md verlinken.
+
 ## Bilder / Kampagnen
 
 - Zentrales Regelwerk für alle Nischen-/Kampagnen-Bilder: **`_briefing/BILD-SYSTEM.md`**
