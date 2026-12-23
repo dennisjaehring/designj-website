@@ -14,7 +14,7 @@ Dreiteilig, eine Zeile auf Desktop:
 - **Credit:** Icon = `designj_icon.svg` aus diesem Repo, inline als SVG mit `fill="currentColor"`,
   ca. 16 px hoch. Text klein (ca. 13 px), „DESIGNJ“ fett. Link auf `https://www.designj.de`
   (`target="_blank" rel="noopener"`).
-- **Farbe:** Credit in der **Hauptfarbe des Kunden** (Icon und Text), nicht grau.
+- **Farbe:** **Icon und „DESIGNJ“** in der Hauptfarbe des Kunden; „Design & Umsetzung:“ in der normalen (grauen) Footer-Textfarbe.
 - **Mitte:** Kundenname in Versalien, fett; Adresse normal.
 - **Rechts:** Impressum • Datenschutz. Fehlen die Texte noch → sichtbarer Platzhalter.
 - **Mobil:** gestapelt und zentriert in der Reihenfolge Adresse → Impressum/Datenschutz → Credit.
